@@ -1,0 +1,26 @@
+{
+  "id": "blok_noch_001",
+  "type": "poem_line",
+  "title": "Блок — Ночь, улица, фонарь, аптека",
+  "author": "Александр Блок",
+  "focus": ["ч/щ", "р/л", "т/д"],
+  "level": 5,
+  "lines": [
+    {
+      "text": "Ночь, улица, фонарь, аптека",
+      "targets": [
+        { "token": "ночь", "sound": "чь", "position": "final" },
+        { "token": "улица", "sound": "л", "position": "middle" },
+        { "token": "фонарь", "sound": "рь", "position": "final" },
+        { "token": "аптека", "sound": "т", "position": "middle" }
+      ]
+    },
+    {
+      "text": "Бессмысленный и тусклый свет",
+      "targets": [
+        { "token": "тусклый", "sound": "скл", "position": "middle" },
+        { "token": "свет", "sound": "т", "position": "final" }
+      ]
+    }
+  ]
+}

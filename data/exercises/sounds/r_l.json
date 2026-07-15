@@ -1,0 +1,32 @@
+{
+  "sound_group": "р/л",
+  "exercises": [
+    {
+      "id": "rl_001",
+      "type": "six_repeats",
+      "title": "Р/Л: базовое различение",
+      "level": 1,
+      "target_text": "ра ла ра ла ра ла",
+      "target_sounds": ["р", "л"],
+      "targets": [
+        { "token": "ра", "sound": "р", "position": "initial" },
+        { "token": "ла", "sound": "л", "position": "initial" }
+      ],
+      "success_criteria": { "min_clear": 5, "total": 6 },
+      "next": { "success": "rl_002", "fail": "rl_001_slow" }
+    },
+    {
+      "id": "rl_002",
+      "type": "contrast_pair",
+      "title": "Р/Л: минимальные пары",
+      "level": 3,
+      "target_text": "рожь ложь рак лак",
+      "target_sounds": ["р", "л"],
+      "targets": [
+        { "token": "рожь", "sound": "р", "position": "initial" },
+        { "token": "ложь", "sound": "л", "position": "initial" }
+      ],
+      "success_criteria": { "min_clear": 5, "total": 6 }
+    }
+  ]
+}

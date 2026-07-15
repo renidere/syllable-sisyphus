@@ -1,0 +1,51 @@
+# Local development infrastructure for syllable-sisyphus.
+# `make up` starts mongo + dragonfly; the local LLM (ollama) is opt-in behind
+# the `llm` profile so the default stack stays light. Everything is local-first —
+# no cloud dependencies.
+services:
+  mongo:
+    image: docker.io/library/mongo:8
+    ports:
+      # Host 27018 (not 27017) so our stack doesn't collide with a work/other
+      # MongoDB already bound to the default 27017 on the dev machine.
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  # Redis-compatible; used as the cross-language job queue (Redis Streams).
+  # asynq-style undeclared-key Lua access is enabled for forward-compat.
+  dragonfly:
+    image: docker.dragonflydb.io/dragonflydb/dragonfly
+    command: dragonfly --default_lua_flags=allow-undeclared-keys
+    ports:
+      - "6379:6379"
+    volumes:
+      - dragonfly_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  # Local LLM for the Coach/Curriculum agents. Opt-in: `docker compose --profile llm up`.
+  # Without it the app uses the in-process LLM emulator (LLM_EMULATOR=true).
+  ollama:
+    image: docker.io/ollama/ollama
+    profiles: ["llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  dragonfly_data:
+  ollama_data:

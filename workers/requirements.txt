@@ -1,0 +1,4 @@
+# Shared worker dependencies. Iteration 1 needs only the Redis client.
+# Heavy per-worker libs (faster-whisper, librosa, montreal-forced-aligner, …)
+# are added to the individual worker requirements as those stages get built.
+redis>=5,<6

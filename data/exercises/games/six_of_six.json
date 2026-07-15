@@ -1,0 +1,13 @@
+{
+  "id": "six_of_six",
+  "title": "6 из 6",
+  "description": "Say the chain 6 times; advance on the 5/6 rule.",
+  "mechanic": "count_clear_repeats",
+  "applies_to": ["р/л", "с/ш", "з/ж", "ч/щ", "т/д"],
+  "rules": {
+    "advance_at": 5,
+    "repeat_below": 5,
+    "downgrade_at": 2,
+    "total": 6
+  }
+}
